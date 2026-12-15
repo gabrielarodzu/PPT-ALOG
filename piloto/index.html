@@ -128,6 +128,9 @@ svg{display:block;overflow:visible}
 .fs div{padding:15px 22px;height:116px;border:1px solid rgba(127,195,240,.35);border-radius:12px;background:#0A1B37}
 .fs small{font:600 19px Inter,Arial;color:#9CC9EE}.fs b{display:block;font:700 22px/1.2 Montserrat,Arial;margin-top:7px}
 .fs .now{border:2px solid var(--yel)}.fs .now small{color:var(--yel)}
+.cmp{padding:20px 0 0;margin-top:14px}.cmp span{display:block;font:500 22px Inter,Arial;color:var(--txt)}.cmp b{display:block;font:900 64px/1.1 Montserrat,Arial;letter-spacing:-.03em;color:#B9C6D8;margin-top:6px;white-space:nowrap}
+.cmp.sx{border-top:1px solid rgba(127,195,240,.28)}.cmp.sx b{color:var(--cyan)}.cmp.sx span{color:#fff}
+.inc{position:absolute;left:92px;top:778px;font:400 22px Inter,Arial;color:var(--txt)}.inc b{color:#fff}
 
 </style>
 </head>
@@ -167,6 +170,7 @@ svg{display:block;overflow:visible}
     <div class="big"><span class="count th" data-to="7551">0</span></div>
     <div class="cap3">guías aéreas<br>septiembre al 15 de diciembre de 2026</div>
     <div id="al3s"></div>
+    <div class="inc rise" data-step="1" style="transition-delay:.4s">Se incorporan esta semana: <b>Atlas Air</b> y <b>American Airlines</b></div>
     <div class="axis"></div><div id="mths"></div>
     <div class="src">Fuente: SICEX, registros aprobados por mes de emisión, al 15 de diciembre de 2026.</div>
   </section>
@@ -174,11 +178,11 @@ svg{display:block;overflow:visible}
   <section class="scene" id="ahorro" data-steps="2" data-n="4">
     <div class="k">CARGA AÉREA · ATC AVIATION</div>
     <div class="t">Ahorro de tiempo por vuelo</div>
-    <div class="glass sv3 rise" data-step="0" style="left:90px"><small>Ingresar una guía de exportación en el SDA</small><div class="v">3–5 min</div><p>por cada guía aérea</p><div class="dg"><i></i></div></div>
+    <div class="glass sv3 rise" data-step="0" style="left:90px"><small>Ingreso de una guía aérea de exportación</small><div class="cmp"><span>Directo en el SDA</span><b>3–5 min</b></div><div class="cmp sx"><span>Con SICEX</span><b>1–2 min</b></div></div>
     <div class="glass sv3 rise" data-step="1" style="left:574px"><small>Ahorro en un vuelo de pasajeros de fuselaje ancho</small><div class="v">1 hora</div><p>en promedio, con 10 a 15 guías</p><div class="dg" data-n="10,15"></div></div>
     <div class="glass sv3 rise" data-step="1" style="left:1058px;transition-delay:.2s"><small>Ahorro en un vuelo carguero</small><div class="v">2–3 horas</div><p>con 40 a 50 guías</p><div class="dg" data-n="40,50"></div></div>
     <div class="glass plus rise" data-step="2"><b>Menos errores de digitación:</b> gran parte de los datos ya está cargada en el sistema de la empresa.</div>
-    <div class="src">Fuente: estimación de ATC Aviation, diciembre de 2026. SDA: Sistema de Documentación Aérea de Aduanas.</div>
+    <div class="src">Fuentes: estimación de ATC Aviation, diciembre de 2026; tiempo con SICEX, equipo SICEX. SDA: Sistema de Documentación Aérea de Aduanas.</div>
   </section>
 
   <section class="scene" id="agentes" data-steps="2" data-n="5">
@@ -215,9 +219,9 @@ svg{display:block;overflow:visible}
 <script>
 const NOTES={
 1:"Buenos días. Gracias a ALOG y a las empresas que nos acompañan hoy. Les vamos a contar en qué está la digitalización de la guía aérea, qué han logrado las aerolíneas y cómo se suman ahora los agentes de carga con este plan piloto.",
-2:"SICEX es la Ventanilla Única de Comercio Exterior de Chile. Conecta a los servicios públicos, al sector privado, a los servicios logísticos y a las ventanillas únicas de otros países. (clic) Este año se sumó la carga aérea: LATAM, Sky, Korean Air y Aeroméxico ya transmiten sus guías Master por SICEX. (clic) Y ahora falta una pieza clave del ecosistema: los agentes de carga, con sus guías House y Sub-house. De eso se trata el piloto que firmamos hoy.",
-3:"Las aerolíneas ya están transmitiendo. Entre septiembre y el 15 de diciembre se aprobaron 7.551 guías aéreas vía SICEX. Partimos con 79 en septiembre y 279 en octubre; en noviembre, con la entrada de LATAM y Sky, llegamos a 3.927, y en la primera mitad de diciembre ya van 3.266. (clic) LATAM suma 6.226; Pacific Feeder, que representa a Korean Air y Aeroméxico, 929; y Sky, 396.",
-4:"¿Qué significa esto en la práctica? ATC Aviation nos compartió su estimación. Ingresar cada guía de exportación en el SDA, el Sistema de Documentación Aérea de Aduanas, toma entre 3 y 5 minutos. (clic) En un vuelo de pasajeros de fuselaje ancho, con 10 a 15 guías, el ahorro promedio es de una hora. En un carguero, con 40 a 50 guías, es de entre 2 y 3 horas. (clic) Además, bajan los errores de digitación, porque gran parte de los datos ya está en su sistema. SI PREGUNTAN por importaciones: están proyectadas para 2028.",
+2:"SICEX es la Ventanilla Única de Comercio Exterior de Chile. Conecta a los servicios públicos, al sector privado, a los servicios logísticos y a las ventanillas únicas de otros países. (clic) Este año se sumó la carga aérea: LATAM, Sky, Korean Air y Aeroméxico ya transmiten sus guías Master por SICEX, y esta semana se incorporan Atlas Air y American Airlines. (clic) Y ahora falta una pieza clave del ecosistema: los agentes de carga, con sus guías House y Sub-house. De eso se trata el piloto que firmamos hoy.",
+3:"Las aerolíneas ya están transmitiendo. Entre septiembre y el 15 de diciembre se aprobaron 7.551 guías aéreas vía SICEX. Partimos con 79 en septiembre y 279 en octubre; en noviembre, con la entrada de LATAM y Sky, llegamos a 3.927, y en la primera mitad de diciembre ya van 3.266. (clic) LATAM suma 6.226; Pacific Feeder, que representa a Korean Air y Aeroméxico, 929; y Sky, 396. Esta semana se incorporan Atlas Air y American Airlines.",
+4:"¿Qué significa esto en la práctica? ATC Aviation nos compartió su estimación. Ingresar cada guía de exportación en el SDA, el Sistema de Documentación Aérea de Aduanas, toma entre 3 y 5 minutos; con SICEX, entre 1 y 2. (clic) En un vuelo de pasajeros de fuselaje ancho, con 10 a 15 guías, el ahorro promedio es de una hora. En un carguero, con 40 a 50 guías, es de entre 2 y 3 horas. (clic) Además, bajan los errores de digitación, porque gran parte de los datos ya está en su sistema. SI PREGUNTAN por importaciones: están proyectadas para 2028.",
 5:"La aerolínea transmite la guía Master. Esa parte ya está en operación. (clic) Lo que sigue es completar el árbol: el agente de carga transmite sus guías House y Sub-house, vinculadas a esa Master. (clic) Se envían una sola vez, en estándar IATA, desde el sistema propio o el del proveedor tecnológico. El resultado es menos digitación manual y más trazabilidad.",
 6:"¿Cómo se integra una empresa al piloto? Son seis pasos. Primero, el contacto con ALOG, que orienta a la empresa. Segundo, una reunión con SICEX, que se solicita por Ley del Lobby. Tercero, la firma del compromiso, que es lo que hacemos hoy. Después revisamos que el sistema de la empresa pueda enviar las guías, hacemos las pruebas y la certificación, y parte el piloto. El equipo de SICEX acompaña a cada empresa. (clic) La meta es operar durante el primer semestre de 2027.",
 7:"Invitamos a las empresas socias de ALOG que integran el piloto a firmar el compromiso. Dejar esta lámina durante la firma. (clic) Muchas gracias. Las empresas que quieran sumarse pueden escribir a ALOG o a SICEX.",
@@ -276,11 +280,12 @@ function ECOX(cx,cy){
   const tx=(x,y,s,t,f,w=700,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,Arial" font-weight="${w}" font-size="${s}" fill="${f}" stroke="#0A1226" stroke-width="6" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
   const pill=(x,y,w,t,c,ink)=>`<rect x="${x-w/2}" y="${y-21}" width="${w}" height="42" rx="4" fill="${c}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="19" letter-spacing="1.2" fill="${ink}">${t}</text>`;
   const edge=(x,y)=>{const a=Math.atan2(y-cy,x-cx);return [cx+Math.cos(a)*146,cy+Math.sin(a)*146];};
-  const ax=546,ay=753,[hx,hy]=edge(ax,ay),N=[['LATAM',770,690],['Sky',815,741],['Korean Air',815,794],['Aeroméxico',770,845]];
-  let a=`<path d="M${ax} ${ay} L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="#3FC8F0" stroke-width="4"/>`+N.map(([n,x,y],i)=>{const d=`M${x} ${y} L${ax} ${ay}`;
+  const ax=546,ay=753,[hx,hy]=edge(ax,ay),N=[['LATAM',745,662],['Sky',785,699],['Korean Air',800,738],['Aeroméxico',800,777],['Atlas Air',785,818,1],['American Airlines',745,857,1]];
+  let a=`<path d="M${ax} ${ay} L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="#3FC8F0" stroke-width="4"/>`+N.map(([n,x,y,nu],i)=>{const d=`M${x} ${y} L${ax} ${ay}`;if(nu)return `<path d="${d}" stroke="#BFEFFF" stroke-width="2.4" stroke-dasharray="7 7" stroke-opacity=".8"/>`;
     return `<path d="${d}" stroke="#3FC8F0" stroke-width="2.4" stroke-opacity=".85"/><circle r="5" fill="#BFEFFF" filter="url(#glow)"><animateMotion dur="2.8s" begin="${i*.7}s" repeatCount="indefinite" path="${d} L${hx.toFixed(1)} ${hy.toFixed(1)}"/></circle>`;}).join('')
-   +N.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="#0B1F42" stroke="#3FC8F0" stroke-width="3" filter="url(#glow)"/><circle cx="${x}" cy="${y}" r="6" fill="#3FC8F0"/>${tx(x+28,y+8,23,n,'#fff',700,'start')}`).join('');
+   +N.map(([n,x,y,nu])=>`<circle cx="${x}" cy="${y}" r="13" fill="#0B1F42" stroke="${nu?'#BFEFFF':'#3FC8F0'}" stroke-width="3" ${nu?'stroke-dasharray="5 4"':'filter="url(#glow)"'}/>${nu?'':`<circle cx="${x}" cy="${y}" r="5" fill="#3FC8F0"/>`}${tx(x+25,y+8,23,n,'#fff',700,'start')}`).join('');
   a+=`<circle cx="${ax}" cy="${ay}" r="22" fill="#0B1F42" stroke="#3FC8F0" stroke-width="4" filter="url(#glow)"/><circle cx="${ax}" cy="${ay}" r="10" fill="#3FC8F0"/>${tx(ax,ay+56,28,'Aerolíneas','#fff',800)}`;
+  a+=`<path d="M985 806 H997 V868 H985" fill="none" stroke="#BFEFFF" stroke-width="2"/>`+tx(1010,844,20,'Se incorporan esta semana','#BFEFFF',600,'start');
   a+=pill(546,846,196,'EN OPERACIÓN','#3FC8F0','#06182F');
   const x=1120,y=500,[ex,ey]=edge(x,y);
   const b=`<path d="M${x} ${y} L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="#FFC83D" stroke-width="4" stroke-dasharray="9 8"><animate attributeName="stroke-dashoffset" from="17" to="0" dur=".9s" repeatCount="indefinite"/></path>
