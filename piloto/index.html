@@ -131,6 +131,7 @@ svg{display:block;overflow:visible}
 .cmp{padding:20px 0 0;margin-top:14px}.cmp span{display:block;font:500 22px Inter,Arial;color:var(--txt)}.cmp b{display:block;font:900 64px/1.1 Montserrat,Arial;letter-spacing:-.03em;color:#B9C6D8;margin-top:6px;white-space:nowrap}
 .cmp.sx{border-top:1px solid rgba(127,195,240,.28)}.cmp.sx b{color:var(--cyan)}.cmp.sx span{color:#fff}
 .inc{position:absolute;left:92px;top:778px;font:400 22px Inter,Arial;color:var(--txt)}.inc b{color:#fff}
+#avance .big{top:336px;font-size:190px}#avance .cap3{top:546px;font-size:29px}
 
 </style>
 </head>
@@ -164,13 +165,11 @@ svg{display:block;overflow:visible}
     <div class="fs rise" data-step="2"><div><small>Fase 1 · Completada</small><b>Integración con almacenes</b></div><div class="now"><small>Fase 2 · Hoy</small><b>Guías aéreas</b></div><div><small>Fase 3 · 2027</small><b>Manifiesto y embarque efectivo</b></div><div><small>Fase 4 · 2028</small><b>Importaciones</b></div></div>
   </section>
 
-  <section class="scene" id="avance" data-steps="1" data-n="3">
+  <section class="scene" id="avance" data-steps="0" data-n="3">
     <div class="k">CARGA AÉREA · AEROLÍNEAS</div>
     <div class="t">Guías aéreas aprobadas vía SICEX</div>
     <div class="big"><span class="count th" data-to="7551">0</span></div>
     <div class="cap3">guías aéreas<br>septiembre al 15 de diciembre de 2026</div>
-    <div id="al3s"></div>
-    <div class="inc rise" data-step="1" style="transition-delay:.4s">Se incorporan esta semana: <b>Atlas Air</b> y <b>American Airlines</b></div>
     <div class="axis"></div><div id="mths"></div>
     <div class="src">Fuente: SICEX, registros aprobados por mes de emisión, al 15 de diciembre de 2026.</div>
   </section>
@@ -220,7 +219,7 @@ svg{display:block;overflow:visible}
 const NOTES={
 1:"Buenos días. Gracias a ALOG y a las empresas que nos acompañan hoy. Les vamos a contar en qué está la digitalización de la guía aérea, qué han logrado las aerolíneas y cómo se suman ahora los agentes de carga con este plan piloto.",
 2:"SICEX es la Ventanilla Única de Comercio Exterior de Chile. Conecta a 11 servicios públicos, al sector privado, a los puertos y comunidades logísticas, y a las ventanillas únicas de la Alianza del Pacífico y Uruguay. Hoy nos enfocamos en el mundo aeroportuario: ahí están los almacenes, los agentes de carga y las aerolíneas. LATAM, Sky, Korean Air y Aeroméxico ya transmiten sus guías Master, y esta semana se incorporan Atlas Air y American Airlines. (clic) Lo que sigue son los agentes de carga, con sus guías House y Sub-house. De eso se trata el piloto que firmamos hoy.",
-3:"Las aerolíneas ya están transmitiendo. Entre septiembre y el 15 de diciembre se aprobaron 7.551 guías aéreas vía SICEX. Partimos con 79 en septiembre y 279 en octubre; en noviembre, con la entrada de LATAM y Sky, llegamos a 3.927, y en la primera mitad de diciembre ya van 3.266. (clic) LATAM suma 6.226; Pacific Feeder, que representa a Korean Air y Aeroméxico, 929; y Sky, 396. Esta semana se incorporan Atlas Air y American Airlines.",
+3:"Las aerolíneas ya están transmitiendo. Entre septiembre y el 15 de diciembre se aprobaron 7.551 guías aéreas vía SICEX. Partimos con 79 en septiembre y 279 en octubre; en noviembre llegamos a 3.927, y en la primera mitad de diciembre ya van 3.266.",
 4:"¿Qué significa esto en la práctica? ATC Aviation nos compartió su estimación. Ingresar cada guía de exportación en el SDA, el Sistema de Documentación Aérea de Aduanas, toma entre 3 y 5 minutos; con SICEX, entre 1 y 2. (clic) En un vuelo de pasajeros de fuselaje ancho, con 10 a 15 guías, el ahorro promedio es de una hora. En un carguero, con 40 a 50 guías, es de entre 2 y 3 horas. (clic) Además, bajan los errores de digitación, porque gran parte de los datos ya está en su sistema. SI PREGUNTAN por importaciones: están proyectadas para 2028.",
 5:"La aerolínea transmite la guía Master. Esa parte ya está en operación. (clic) Lo que sigue es completar el árbol: el agente de carga transmite sus guías House y Sub-house, vinculadas a esa Master. (clic) Se envían una sola vez, en estándar IATA, desde el sistema propio o el del proveedor tecnológico. El resultado es menos digitación manual y más trazabilidad.",
 6:"¿Cómo se integra una empresa al piloto? Son seis pasos. Primero, el contacto con ALOG, que orienta a la empresa. Segundo, una reunión con SICEX, que se solicita por Ley del Lobby. Tercero, la firma del compromiso, que es lo que hacemos hoy. Después revisamos que el sistema de la empresa pueda enviar las guías, hacemos las pruebas y la certificación, y parte el piloto. El equipo de SICEX acompaña a cada empresa. (clic) La meta es operar durante el primer semestre de 2027.",
@@ -298,9 +297,8 @@ function ECOX(cx,cy){
 
 /* ================= AVANCE ================= */
 (function(){
-  const A=[['LATAM','',6226],['Pacific Feeder','Korean Air · Aeroméxico',929],['Sky Airline','',396]],n=v=>v<1000?v:Math.floor(v/1000)+'.'+String(v%1000).padStart(3,'0');
-  $('#al3s').innerHTML=A.map((a,i)=>`<div class="al3 rise" data-step="1" style="top:${496+i*92}px;--w:${a[2]/6226*100}%;transition-delay:${i*.12}s"><label>${a[0]}${a[1]?`<small>${a[1]}</small>`:''}</label><b>${n(a[2])}</b><div class="tr"><i></i></div></div>`).join('');
-  const M=[['Septiembre','',79],['Octubre','',279],['Noviembre','+ LATAM y Sky',3927],['Diciembre','al día 15',3266]];
+  const n=v=>v<1000?v:Math.floor(v/1000)+'.'+String(v%1000).padStart(3,'0');
+  const M=[['Septiembre','',79],['Octubre','',279],['Noviembre','',3927],['Diciembre','al día 15',3266]];
   $('#mths').innerHTML=M.map((m,i)=>`<div class="mth ${i===3?'parc':''}" data-step="0" style="left:${870+i*163}px;--h:${Math.round(m[2]/3927*400)}px"><div class="v">${n(m[2])}</div><div class="col"></div><div class="m">${m[0]}${m[1]?`<small>${m[1]}</small>`:''}</div></div>`).join('');
   document.querySelectorAll('.dg[data-n]').forEach(d=>{const [a,b]=d.dataset.n.split(',').map(Number);d.innerHTML=Array.from({length:b},(_,i)=>`<i class="${i<a?'':'o'}"></i>`).join('');});
 })();
