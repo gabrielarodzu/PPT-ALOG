@@ -295,7 +295,7 @@ function ECOX(cx,cy){
 /* ================= ÁRBOL DE GUÍAS ================= */
 (function(){
   const doc=(x,y,w,t,s,c)=>`<rect x="${x-w/2}" y="${y-38}" width="${w}" height="76" rx="10" fill="#0B1F42" stroke="${c}" stroke-width="3"/><text x="${x}" y="${s?y-3:y+8}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="23" fill="#fff">${t}</text>${s?`<text x="${x}" y="${y+23}" text-anchor="middle" font-family="Inter,Arial" font-size="18" fill="#C3D3E8">${s}</text>`:''}`;
-  const ln=(x1,y1,x2,y2,c,k)=>{const d=`M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}`;return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/><circle r="5" fill="${c}"><animateMotion dur="2s" begin="${k*.35}s" repeatCount="indefinite" path="${d}" keyPoints="1;0" keyTimes="0;1" calcMode="linear"/></circle>`;};
+  const ln=(x1,y1,x2,y2,c,k)=>{const d=`M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}`;return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/>`;};
   const C='#3FC8F0',Y='#FFC83D',H=[200,440,680];
   const lab=(y,t,s,c)=>`<text x="90" y="${y}" font-family="Inter,Arial" font-weight="700" font-size="21" fill="${c}">${t}</text><text x="90" y="${y+26}" font-family="Inter,Arial" font-size="19" fill="#C3D3E8">${s}</text>`;
   let a=doc(440,270,250,'Master AWB','',C)+lab(262,'Aerolínea','En operación',C);
