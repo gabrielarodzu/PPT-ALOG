@@ -209,7 +209,7 @@ svg{display:block;overflow:visible}
 <script>
 const NOTES={
 1:"Buenos días. Gracias a ALOG y a las empresas que nos acompañan hoy. Les vamos a contar en qué está la digitalización de la guía aérea, qué han logrado las aerolíneas y cómo se suman ahora los agentes de carga con este plan piloto.",
-2:"SICEX es la Ventanilla Única de Comercio Exterior de Chile. Conecta a 11 servicios públicos, al sector privado, a los puertos y comunidades logísticas, y a las ventanillas únicas de la Alianza del Pacífico y Uruguay. Hoy nos enfocamos en el mundo aeroportuario: ahí están los almacenes, los agentes de carga y las aerolíneas. LATAM, Sky, Korean Air y Aeroméxico ya transmiten sus guías Master, y esta semana se incorporan Atlas Air y American Airlines. (clic) Lo que sigue son los agentes de carga, con sus guías House y Sub-house. De eso se trata el piloto que firmamos hoy.",
+2:"SICEX es la Ventanilla Única de Comercio Exterior de Chile. Conecta a 11 servicios públicos, al sector privado, a los Port Community Systems y a las ventanillas únicas de la Alianza del Pacífico y Uruguay. Hoy nos enfocamos en el mundo aeroportuario: ahí están los puertos, los almacenes, los agentes de carga y las aerolíneas. LATAM, Sky, Korean Air y Aeroméxico ya transmiten sus guías Master, y esta semana se incorporan Atlas Air y American Airlines. (clic) Lo que sigue son los agentes de carga, con sus guías House y Sub-house. De eso se trata el piloto que firmamos hoy.",
 3:"Las aerolíneas ya están transmitiendo. Entre septiembre y el 15 de diciembre se aprobaron 7.551 guías aéreas vía SICEX. Partimos con 79 en septiembre y 279 en octubre; en noviembre llegamos a 3.927, y en la primera mitad de diciembre ya van 3.266.",
 5:"La aerolínea transmite la guía Master. Esa parte ya está en operación. (clic) Lo que sigue es completar el árbol: el agente de carga transmite sus guías House y Sub-house, vinculadas a esa Master. (clic) Se envían una sola vez, en estándar IATA, desde el sistema propio o el del proveedor tecnológico. El resultado es menos digitación manual y más trazabilidad.",
 6:"Estas son las etapas del piloto. Hoy partimos con la firma de acuerdo. Después SICEX entrega la información técnica, cada empresa desarrolla la integración con sus sistemas, hacemos las pruebas y la certificación, y el piloto parte en producción. El equipo de SICEX acompaña a cada empresa. (clic) La meta es operar durante el primer semestre de 2027.",
@@ -272,13 +272,13 @@ function ECOX(cx,cy){
   const pul=(d,c,b,u=2.8)=>`<circle r="5" fill="${c}" filter="url(#glow)"><animateMotion dur="${u}s" begin="${b}s" repeatCount="indefinite" path="${d}"/></circle>`;
   const ax=645,ay=742,N=[['LATAM',815,668],['Sky',845,704],['Korean Air',858,740],['Aeroméxico',858,776],['Atlas Air',845,812,1],['American Airlines',815,848,1]];
   let z=`<rect x="520" y="606" width="1050" height="272" rx="22" fill="#0E2E5C" fill-opacity=".72" stroke="${C}" stroke-width="3" filter="url(#glow)"/>`;
-  const trunk=`M${cx} 606 V${cy+150}`,tA=`M${ax} ${ay} C ${ax} 680, 700 660, 740 622`,tW='M1140 690 C 1120 650, 1030 640, 950 622',tF='M1330 700 C 1290 640, 1120 630, 960 614';
-  z+=`<path d="${trunk}" stroke="${C}" stroke-width="5"/>${pul(trunk,'#fff',0,1.4)}<path d="${tA}" fill="none" stroke="${C}" stroke-width="4"/><path d="${tW}" fill="none" stroke="${C}" stroke-width="3"/><path d="${tF}" fill="none" stroke="${Y}" stroke-width="3.5" stroke-dasharray="9 8"/>${pul(tA,'#BFEFFF',.4)}${pul(tW,'#BFEFFF',1)}`;
+  const trunk=`M${cx} 606 V${cy+150}`,tA=`M${ax} ${ay} C ${ax} 680, 700 660, 740 622`,tW='M1092 690 C 1075 655, 1020 642, 945 628',tP='M1222 690 C 1200 652, 1080 638, 955 622',tF='M1330 700 C 1290 640, 1120 630, 960 614';
+  z+=`<path d="${trunk}" stroke="${C}" stroke-width="5"/>${pul(trunk,'#fff',0,1.4)}<path d="${tA}" fill="none" stroke="${C}" stroke-width="4"/><path d="${tW}" fill="none" stroke="${C}" stroke-width="3"/><path d="${tP}" fill="none" stroke="${C}" stroke-width="3"/><path d="${tF}" fill="none" stroke="${Y}" stroke-width="3.5" stroke-dasharray="9 8"/>${pul(tA,'#BFEFFF',.4)}${pul(tW,'#BFEFFF',1)}${pul(tP,'#BFEFFF',1.7)}`;
   z+=N.map(([n,x,y,nu],i)=>{const d=`M${x} ${y} L${ax} ${ay}`;return nu?`<path d="${d}" stroke="#BFEFFF" stroke-width="2.4" stroke-dasharray="7 7"/>`:`<path d="${d}" stroke="${C}" stroke-width="2.4"/>${pul(d,'#BFEFFF',i*.5,2)}`;}).join('');
   z+=N.map(([n,x,y,nu])=>(nu?`<circle cx="${x}" cy="${y}" r="12" fill="#0B1F42" stroke="#BFEFFF" stroke-width="3" stroke-dasharray="5 4"/>`:node(x,y,12,C))+tx(x+23,y+8,22,n,'#fff',700,'start')).join('');
   z+=`<path d="M1050 800 H1062 V860 H1050" fill="none" stroke="#BFEFFF" stroke-width="2"/>`+tx(1074,837,19,'Se incorporan esta semana','#BFEFFF',600,'start');
   z+=node(ax,ay,22,C)+tx(ax,ay+52,27,'Aerolíneas','#fff',800)+tx(ax,ay+78,18,'Guías Master','#DCE8F5',500);
-  z+=node(1140,700,15,C)+tx(1140,742,21,'Almacenes','#fff',700);
+  z+=node(1092,700,15,C)+tx(1092,742,21,'Almacenes','#fff',700)+node(1222,700,15,C)+tx(1222,742,21,'Puertos','#fff',700);
   z+=node(1330,712,20,Y)+tx(1362,708,26,'Agentes de','#fff',800,'start')+tx(1362,738,26,'carga','#fff',800,'start');
   z+=`<rect x="${cx-165}" y="579" width="330" height="54" rx="6" fill="${C}"/><text x="${cx}" y="616" text-anchor="middle" font-family="Montserrat,Arial" font-weight="900" font-size="27" letter-spacing="2.4" fill="#06182F">AEROPORTUARIO</text>`;
   const p=`<circle cx="1330" cy="712" r="27" fill="none" stroke="${Y}" stroke-width="2.5" opacity=".7"/>${pul(tF,Y,0)}<rect x="1362" y="758" width="180" height="40" rx="4" fill="${Y}"/><text x="1452" y="785" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="19" letter-spacing="1" fill="#1B1400">PLAN PILOTO</text>${tx(1545,840,19,'House y Sub-house','#fff',600,'end')}`;
@@ -334,9 +334,8 @@ function flight(instant){
    {c:'#4FB3EA',tag:['SECTOR PRIVADO'],tp:[1207,222],hub:4,n:[
      [['Certificados electrónicos'],1222,112,'t'],[['Agentes de aduana'],1049,181,'l'],[['Importadores','Exportadores'],1012,285,'l'],[['Terminales y depósitos'],1372,262,'r'],[['Operadores logísticos'],1152,345,'r']],
     e:[[0,1],[0,2],[0,3],[0,4],[1,3],[1,4],[2,4],[3,4]]},
-   {c:'#A77BFF',tag:['PUERTOS Y COMUNIDADES','LOGÍSTICAS'],tp:[212,742],hub:1,n:[
-     [['Puertos'],120,668,'t'],[['*PCS','Port Community Systems'],372,662,'t'],[['Correos de Chile'],446,768,'b'],[['Comunidades logísticas'],430,838,'l'],[['Navieras'],95,822,'b']],
-    e:[[0,1],[0,4],[1,2],[2,3],[3,4],[0,3],[1,4]]},
+   {c:'#A77BFF',tag:['PCS'],tp:[282,742],hub:0,n:[
+     [['*Port Community Systems'],215,692,'r']],e:[]},
    {c:'#2FD68A',tag:['VUCES INTERNACIONALES'],tp:[1385,512],hub:0,n:[
      [['*Alianza del Pacífico y Uruguay','Colombia · México · Perú · Uruguay'],1215,440,'r']],e:[]}
   ];
